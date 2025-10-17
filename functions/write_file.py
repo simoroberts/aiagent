@@ -10,7 +10,7 @@ def write_file(working_directory, file_path, content):
             os.makedirs(os.path.dirname(abs_working_dir), exist_ok=True)
         except Exception as e:
             return  f"Error: creating directory: {e}"
-    if not os.path.isfile(target_file):
+    if os.path.exists(target_file) and not os.path.isfile(target_file):
         return f'Error: "{file_path}" is a directory, not a file' 
 
     try:
